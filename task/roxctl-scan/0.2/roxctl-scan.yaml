@@ -27,8 +27,8 @@ spec:
       description: |
         Full name of image to scan.
 
-        SHA 256 digest may be included to ensure scan of sequental runs with same tag.
-        Examples: 'gcr.io/rox/sample:5.0-rc1', '$(params.IMAGE)', '$(params.IMAGE)@$(tasks.buildah.results.IMAGE_DIGEST)'
+        SHA 256 digest may be included to e nsure scan of sequental runs with same tag.
+        Examples: 'gcr.io/rox/sample:5.0-rc1 ', '$(params.IMAGE)', '$(params.IMAGE )@$(tasks.buildah.results.IMAGE_DIGEST)'
       default: ""
     - name: insecure-skip-tls-verify
       description: |
