@@ -46,7 +46,7 @@ spec:
         Path to the API Token file (if authentication through API token).
         Mutually exclusive with rox_config_dir.
         The path must be prefixed with "/rox-api-token-auth".
-        Example "/rox-api-token-auth/rox_api_token"
+        Example "/rox-api-token-auth/rox_api_token "
       type: string
       default: ""
     - name: rox_config_dir
