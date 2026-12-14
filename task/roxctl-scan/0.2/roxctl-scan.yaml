@@ -245,6 +245,11 @@ spec:
             arch=$(basename "$rox_file" | sed 's/rox-output-//;s/.json//')
             #STONEINTG-1878 quickfix, create more robust solution
             sed -E -i 's/%!(.)\(MISSING\)/%\1/g; s/%!\(NOVERB\)/%/g' "$rox_file"
+            #STONEINTG-1943 scan file missing quotes and comma at the end
+            err=$(jq -s -f /parse_to_cve_oriented_output.jq "$rox_file" 2>&1)
+            if echo "$err" | grep -q 'characters'; then
+                sed -E -i '/"summary"[[:space:]]*:/ {/"[[:space:]]*,?[[:space:]]*$/! s/[[:space:]]*$/",/}' "$rox_file"
+            fi
             if ! (jq -s -f /parse_to_cve_oriented_output.jq "$rox_file" >/dev/null); then
               #STONEINTG-1899 Preserve valid backslashs in the JSON output, otherwise jq will fail to parse the file
               sed -i -e 's/\\(/\\\\(/g'  -e 's/)""/)\\\""/' "$rox_file"
