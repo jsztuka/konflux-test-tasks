@@ -240,6 +240,7 @@ spec:
         . /utils.sh
 
 
+        err=""
         for rox_file in /tekton/home/rox-output-*.json; do
           if [ -e "$rox_file" ]; then
             arch=$(basename "$rox_file" | sed 's/rox-output-//;s/.json//')
@@ -249,10 +250,13 @@ spec:
             err=$(jq -s -f /parse_to_cve_oriented_output.jq "$rox_file" 2>&1 || true)
             if echo "$err" | grep -q 'characters'; then
                 sed -E -i '/"summary"[[:space:]]*:/ {/"[[:space:]]*,?[[:space:]]*$/! s/[[:space:]]*$/",/}' "$rox_file"
+                err=""
             fi
-            if ! (jq -s -f /parse_to_cve_oriented_output.jq "$rox_file" >/dev/null); then
+            err=$(jq -s -f /parse_to_cve_oriented_output.jq "$rox_file" 2>&1 || true)
+            if echo "$err" | grep -q 'error'; then
               #STONEINTG-1899 Preserve valid backslashs in the JSON output, otherwise jq will fail to parse the file
               sed -i -e 's/\\(/\\\\(/g'  -e 's/)""/)\\\""/' "$rox_file"
+              err=""
             fi
             jq -s -f /parse_to_cve_oriented_output.jq "$rox_file" | tee "/tekton/home/pre-parsed-rox-output-${arch}.json"
             jq '{roxctl_new: .}' "/tekton/home/pre-parsed-rox-output-${arch}.json" > "/tekton/home/parsed-rox-output-${arch}.json"
