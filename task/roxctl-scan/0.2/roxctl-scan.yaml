@@ -239,7 +239,6 @@ spec:
         # shellcheck source=/utils.sh
         . /utils.sh
 
-
         err=""
         for rox_file in /tekton/home/rox-output-*.json; do
           if [ -e "$rox_file" ]; then
