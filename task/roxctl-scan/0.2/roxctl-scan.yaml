@@ -250,7 +250,8 @@ spec:
             if echo "$err" | grep -q 'characters'; then
                 sed -E -i '/"summary"[[:space:]]*:/ {/"[[:space:]]*,?[[:space:]]*$/! s/[[:space:]]*$/",/}' "$rox_file"
             fi
-            if ! (jq -s -f /parse_to_cve_oriented_output.jq "$rox_file" >/dev/null); then
+            err=$(jq empty kod-2.json >/dev/null)
+            if [ "$err" -ne 0 ]; then
               #STONEINTG-1899 Preserve valid backslashs in the JSON output, otherwise jq will fail to parse the file
               sed -i -e 's/\\(/\\\\(/g'  -e 's/)""/)\\\""/' "$rox_file"
             fi
